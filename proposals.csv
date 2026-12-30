@@ -1,0 +1,9 @@
+name,borough,homes,homes_at_or_below_30pct_ami,cost_m,equity_m,debt_m,request_m,plan_m,avg_monthly_rent,annual_opex_per_home,missing
+Alder Court,Bronx,120,24,60,23,19,18,19,1670,6800,
+Linden Yard,Brooklyn,90,54,46,20,10,16,16,1400,6400,
+Orchard Row,Queens,150,15,76,26,28,22,24,1850,6900,
+Harbor Steps,Staten Island,72,36,35,14,9,12,13,1520,6500,
+Juniper Place,Manhattan,105,63,62,30,11,21,22,1360,7000,
+Birch Landing,Bronx,100,50,51,19,13,18,17,1450,6500,Site control letter
+Willow Terrace,Queens,80,20,42,13,16,13,14,1560,7100,
+Maple Walk,Brooklyn,110,33,57,21,17,19,19,1700,6800,Equity commitment
