@@ -57,3 +57,32 @@ For the third award, request a reserve or operating support proposal from Junipe
 | Downside | 10% | 1% | 4% |
 
 Year 1 matches the dashboard at the corresponding vacancy rate. From year 2, rents and expenses compound independently while debt payments stay fixed. Cash after debt equals net operating income less debt service. Deficits sum negative years in nominal dollars without crediting earlier surpluses. Coverage flags use unrounded values. The projection excludes reserve withdrawals, capital replacements and refinancing. It leaves the dashboard's initial eligibility decisions unchanged.
+
+## NYC shelter demand forecast
+
+[Data source and definitions](DATA.md) · [Four-week outlook](outlook.csv) · [All 208 backtest predictions](backtest.csv)
+
+On December 29, 2026, NYC DHS reported 15,694 families with children in shelter. The model projects **15,445 families on January 26, 2027**, down 249. This is a citywide occupancy forecast. It cannot determine how many apartments to fund or whether shelter capacity can safely be reduced.
+
+| Forecast date | Families | Ridge mean absolute error | Flat forecast mean absolute error |
+|---|---:|---:|---:|
+| Jan 5, 2027 | 15,619 | 53.06 | 53.60 |
+| Jan 12, 2027 | 15,550 | 79.35 | 88.27 |
+| Jan 19, 2027 | 15,492 | 104.17 | 121.88 |
+| Jan 26, 2027 | 15,445 | 137.42 | 159.25 |
+
+At four weeks, ridge reduced historical average absolute error by 13.7%. At one week, the advantage was less than one family. Compare upcoming actual counts with both forecasts before relying on this difference.
+
+### Reproduce the forecast
+
+Tested with Python 3.13. The snapshot is included. To refresh it, run `python3 ingest.py` before forecasting. The table above describes the original snapshot.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 forecast.py
+python3 -m unittest
+```
+
+Each horizon has a separate ridge regression with fixed regularization (alpha 100). Features measure changes over 1, 7, 14, 28 and 56 days. The target is the change from the forecast origin to the target date. Standardization and fitting use only examples with outcomes observed by the cutoff. The model assumes same-day census availability. Publication delays and historical revisions could change live performance.
+
+The expanding-window backtest starts December 9, 2025 and advances weekly for 52 origins. Persistence carries forward the last observation. Each horizon uses the lower mean absolute error in families, with ties going to persistence. These scores guide model selection. The overlapping windows are correlated and there is no separate post-selection test period. Errors are historical averages, not prediction intervals.
