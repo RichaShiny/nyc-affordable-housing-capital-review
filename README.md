@@ -35,3 +35,25 @@ Edit [proposals.csv](proposals.csv) and rerun to regenerate the dashboard from t
 3. Enumerate every combination of eligible whole projects under the cap. Maximize the chosen home count, break ties using the other count, then prefer lower spending. Remaining ties follow enumeration order. This exhaustive method suits small portfolios.
 
 The model assumes all homes are affordable and accepts income targeting as reported. It cannot establish rent compliance, tenant eligibility or legal readiness. It omits construction timing, subsidy duration, operating subsidies and future rent or expense growth. City cost per home measures only the proposed capital contribution.
+
+## Ten-year operating pro forma
+
+[View the 160 annual projections](proforma.csv) or run `python3 proforma.py` to regenerate the CSV and print a project summary. Run `python3 -m unittest` after regeneration.
+
+**Request an expense contingency plan for both shortlisted projects.** Under the downside assumptions, Linden Yard falls below the 1.15× coverage target in year 6 and Harbor Steps in year 7. Both still generate enough income to pay debt service throughout the decade. Ask each sponsor which expenses can be controlled and how it would restore the coverage margin.
+
+| Proposal | Lowest base coverage | Lowest downside coverage | First downside year below 1.15× | Sum of downside cash deficits |
+|---|---:|---:|---:|---:|
+| Linden Yard | 1.34× | 1.04× | 6 | $0 |
+| Harbor Steps | 1.34× | 1.08× | 7 | $0 |
+| Orchard Row | 1.18× | 1.00× | 1 | $0 |
+| Juniper Place | 1.26× | 0.90× | 1 | $136,311 |
+
+For the third award, request a reserve or operating support proposal from Juniper Place. Orchard Row stays marginally cash-positive under the same assumptions, though its minimum coverage rounds to 1.00×.
+
+| Illustrative scenario | Vacancy | Annual rent growth | Annual expense growth |
+|---|---:|---:|---:|
+| Base | 5% | 2% | 3% |
+| Downside | 10% | 1% | 4% |
+
+Year 1 matches the dashboard at the corresponding vacancy rate. From year 2, rents and expenses compound independently while debt payments stay fixed. Cash after debt equals net operating income less debt service. Deficits sum negative years in nominal dollars without crediting earlier surpluses. Coverage flags use unrounded values. The projection excludes reserve withdrawals, capital replacements and refinancing. It leaves the dashboard's initial eligibility decisions unchanged.
