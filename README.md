@@ -2,6 +2,8 @@
 
 A Python dashboard that compares affordable housing proposals under a fixed NYC capital budget, screening financial feasibility and showing how funding priorities affect which households are served.
 
+**[Family shelter forecast dashboard](forecast.html)** · Download and open the HTML file locally. Choose a 7-, 14-, 21- or 28-day outlook to compare ridge regression with a flat forecast over 52 weekly target dates. All data are embedded.
+
 Open [index.html](index.html) locally in a browser. Change the funding cap, policy objective or vacancy rate, then expand a proposal to see its financing and outstanding issues. All proposals, rents, income targets and review assumptions are fictional. This independent portfolio exercise does not describe official city policy.
 
 ## Decision brief | $50 million capital round
@@ -80,6 +82,7 @@ Tested with Python 3.13. The snapshot is included. To refresh it, run `python3 i
 ```sh
 python3 -m pip install -r requirements.txt
 python3 forecast.py
+python3 forecast_view.py
 python3 -m unittest
 ```
 

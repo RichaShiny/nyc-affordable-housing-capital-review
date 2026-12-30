@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC | Family shelter outlook</title>
+<style>
+body{max-width:1000px;width:92%;margin:3% auto;background:#f6f5ef;color:#143d38;font:16px/1.5 system-ui}
+header{border-top:5px solid;padding-top:12px;letter-spacing:2px;font:bold 12px monospace}
+h1{font:normal clamp(32px,5vw,54px) Georgia;margin:26px 0 8px}
+h2{font:normal 26px Georgia;margin:0}button{cursor:pointer;border:1px solid #728987;background:white;color:inherit;padding:10px 2%;border-radius:5px;font:inherit}
+button[aria-pressed=true],section{background:#133e39;color:white}
+section{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;gap:14px;font-size:14px;padding:20px;border-radius:10px}
+strong{display:block;color:#cbf3bc;font:32px Georgia}
+article{background:white;padding:20px;border-radius:10px}svg{width:100%;min-width:650px}figure{margin:10px 0;overflow:auto}
+small,footer{font-size:14px}summary{cursor:pointer;font-weight:bold}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:6px;border-bottom:1px solid #cad8d2}footer{margin:20px 0}a{color:inherit}
+@media(max-width:650px){section{grid-template-columns:1fr 1fr}button{font-size:14px}article{padding:12px}}
+</style>
+<header>NYC / HOUSING POLICY LAB &nbsp; • &nbsp; DHS DAILY REPORT</header>
+<h1>Family shelter outlook</h1>
+<p id="census"></p>
+<nav aria-label="Forecast horizon"></nav>
+<main aria-live="polite"></main>
+<footer>Counts represent families with children staying in NYC DHS shelters. Occupancy alone cannot measure unmet housing demand. Historical errors are averages across overlapping forecast windows used to select the model. They are not prediction intervals. <a href="https://data.cityofnewyork.us/d/k46n-sa2m">Source data</a></footer>
+<script>
+const [outlook,historyRows]=/*DATA*/;
+const num=n=>n.toLocaleString('en-US');
+const date=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const error=(r,key)=>Math.abs(r[key]-r.actual);
+const nav=document.querySelector('nav');
+const latest=outlook[0];
+document.querySelector('#census').textContent=num(latest.persistence)+' families with children were in shelter on '+date(latest.origin)+'. Choose a forecast horizon.';
+function draw(p){
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.value===String(p.days)));
+ const rows=historyRows.filter(r=>r.days===p.days).sort((a,b)=>a.target.localeCompare(b.target));
+ const worst=rows.reduce((a,b)=>error(a,'ridge')>=error(b,'ridge')?a:b);
+ const wins=rows.filter(r=>error(r,'ridge')<error(r,'persistence')).length;
+ const vals=rows.flatMap(r=>[r.actual,r.ridge,r.persistence]);
+ const low=Math.floor(Math.min(...vals)/500)*500, high=Math.max(low+500,Math.ceil(Math.max(...vals)/500)*500);
+ const x=i=>70+810*i/(rows.length-1), y=v=>260-230*(v-low)/(high-low);
+ let chart='';
+ for(let v=low;v<=high;v+=500)chart+='<path stroke="#dbe4df" d="M70 '+y(v)+'h810"/><text x="4" y="'+(y(v)+5)+'">'+num(v)+'</text>';
+ for(const i of [0,13,26,39,51])chart+='<text text-anchor="middle" x="'+x(i)+'" y="289">'+date(rows[i].target)+'</text>';
+ for(const [k,c,d] of [['persistence','#68677b','3 5'],['ridge','#b44814','9 4'],['actual','#056458','none']]){
+ chart+='<polyline fill="none" stroke-width="2.6" stroke="'+c+'" stroke-dasharray="'+d+'" points="'+rows.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>';
+ }
+ const metrics=[[num(p.forecast),date(p.target)],[p.ridge_mae,'Ridge MAE¹'],[p.persistence_mae,'Flat MAE¹'],[wins+' / 52','Ridge wins']];
+ document.querySelector('main').innerHTML='<section>'+metrics.map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</section>'+
+ '<article><h2>'+p.days+'-day forecasts vs. observed occupancy</h2><p><b style="color:#056458">━━ Actual</b>　<b style="color:#b44814">┅ Ridge</b>　<b style="color:#68677b">··· Flat</b></p>'+
+ '<figure><svg role="img" aria-label="Family counts for 52 weekly target dates. Exact values follow in the table." viewBox="0 0 945 305" fill="#143d38">'+chart+'</svg></figure>'+
+ '<p><b>Largest ridge miss</b> · On '+date(worst.target)+', ridge predicted '+num(worst.ridge)+' families. DHS recorded '+num(worst.actual)+', a difference of '+num(error(worst,'ridge'))+'.</p>'+
+ '<p><small>¹ Mean absolute error in families. Flat carries the last count forward. The outlook uses '+(p.selected==='ridge'?'ridge regression':'the flat forecast')+', selected by the lower historical error.</small></p>'+
+ '<details><summary>Explore all 52 target dates</summary><figure><table><thead><tr><th>Target</th><th>Actual</th><th>Ridge</th><th>Flat</th><th>Ridge − actual</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td>'+date(r.target)+'</td><td>'+num(r.actual)+'</td><td>'+num(r.ridge)+'</td><td>'+num(r.persistence)+'</td><td>'+num(r.ridge-r.actual)+'</td></tr>').join('')+'</tbody></table></figure></details></article>';
+}
+for(const p of outlook){
+ const b=document.createElement('button');b.textContent=p.days+' days';b.value=String(p.days);b.onclick=()=>draw(p);nav.append(b);
+}
+draw(outlook.find(p=>p.days===28));
+</script></html>
