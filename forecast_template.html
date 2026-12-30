@@ -45,7 +45,10 @@ function draw(p){
  }
  const metrics=[[num(p.forecast),date(p.target)],[p.ridge_mae,'Ridge MAE¹'],[p.persistence_mae,'Flat MAE¹'],[wins+' / 52','Ridge wins']];
  document.querySelector('main').innerHTML='<section>'+metrics.map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</section>'+
- '<article><h2>'+p.days+'-day forecasts vs. observed occupancy</h2><p><b style="color:#056458">━━ Actual</b>　<b style="color:#b44814">┅ Ridge</b>　<b style="color:#68677b">··· Flat</b></p>'+
+ '<article><h2>Planning range · '+num(p.lower)+'–'+num(p.upper)+' families</h2>'+
+ '<p>For '+date(p.target)+', the point forecast is <b>'+num(p.forecast)+'</b>. The range targets 80% coverage. In a retrospective check, it covered <b>'+p.hits+' of '+p.evaluated+' counts ('+Math.round(100*p.hits/p.evaluated)+'%)</b>.</p>'+
+ '<p><small>Based on the last 26 resolved errors in the backtest for this horizon and model. Weekly windows overlap and model selection uses the same history. Actual occupancy can fall outside this range.</small></p><hr>'+
+ '<h2>'+p.days+'-day forecasts vs. observed occupancy</h2><p><b style="color:#056458">━━ Actual</b>　<b style="color:#b44814">┅ Ridge</b>　<b style="color:#68677b">··· Flat</b></p>'+
  '<figure><svg role="img" aria-label="Family counts for 52 weekly target dates. Exact values follow in the table." viewBox="0 0 945 305" fill="#143d38">'+chart+'</svg></figure>'+
  '<p><b>Largest ridge miss</b> · On '+date(worst.target)+', ridge predicted '+num(worst.ridge)+' families. DHS recorded '+num(worst.actual)+', a difference of '+num(error(worst,'ridge'))+'.</p>'+
  '<p><small>¹ Mean absolute error in families. Flat carries the last count forward. The outlook uses '+(p.selected==='ridge'?'ridge regression':'the flat forecast')+', selected by the lower historical error.</small></p>'+

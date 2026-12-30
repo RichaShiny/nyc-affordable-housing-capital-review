@@ -75,6 +75,21 @@ On December 29, 2026, NYC DHS reported 15,694 families with children in shelter.
 
 At four weeks, ridge reduced historical average absolute error by 13.7%. At one week, the advantage was less than one family. Compare upcoming actual counts with both forecasts before relying on this difference.
 
+### How wide is the planning range?
+
+| Horizon | Families in range | Observations covered |
+|---|---:|---:|
+| 7 days | 15,520–15,718 | 17/22 |
+| 14 days | 15,404–15,696 | 17/22 |
+| 21 days | 15,296–15,688 | 16/22 |
+| 28 days | 15,229–15,661 | 17/22 |
+
+For the January 26 outlook, the upper end is 216 families above the point estimate. Use that difference to stress-test staffing assumptions. The upper end is not a capacity ceiling.
+
+Each range adds and subtracts the 22nd smallest of the selected model's 26 most recent absolute errors available in the backtest at the forecast origin. This rank rounds 0.80 × (26 + 1) up. The lower bound cannot fall below zero. The common backtest origin schedule ends December 1, so shorter horizons have older calibration data than the 28-day horizon.
+
+The retrospective check uses the last 22 weekly origins, rebuilding each range from outcomes already observed by that date. It evaluates the currently selected model throughout, including dates used to select it. Overlapping observations, model selection and changes in occupancy patterns limit interpretation. The 80% target is not guaranteed.
+
 ### Reproduce the forecast
 
 Tested with Python 3.13. The snapshot is included. To refresh it, run `python3 ingest.py` before forecasting. The table above describes the original snapshot.

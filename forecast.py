@@ -33,6 +33,26 @@ def evaluate(values, horizon):
         yield i, values[i + horizon], predict(values[:i + 1], horizon), values[i]
 
 
+def bounds(trials, origin, horizon, column, center):
+    """Use the 26 latest resolved errors at this origin for one fixed model."""
+    errors = [abs(row[1] - row[column]) for row in trials
+              if row[0] + horizon <= origin][-26:]
+    if len(errors) < 26:
+        raise ValueError("Need 26 resolved errors")
+    # ceil(0.80 * (26 + 1)) = 22, indexed from one.
+    radius = sorted(errors)[21]
+    return max(0, center - radius), center + radius
+
+
+def range_summary(trials, horizon, column, center, origin):
+    # Use identical evaluation dates across horizons, allowing 4 weeks to resolve.
+    hits = 0
+    for row in trials[30:]:
+        low, high = bounds(trials, row[0], horizon, column, row[column])
+        hits += low <= row[1] <= high
+    return (*bounds(trials, origin, horizon, column, center), hits, len(trials[30:]))
+
+
 def run(data):
     dates, values = zip(*data)
     if len(values) < 730:
@@ -42,7 +62,8 @@ def run(data):
         summary = csv.writer(output, lineterminator="\n")
         log.writerow(["origin", "target", "days", "actual", "ridge", "persistence"])
         summary.writerow(["origin", "target", "days", "ridge", "persistence",
-                          "ridge_mae", "persistence_mae", "selected", "forecast"])
+                          "ridge_mae", "persistence_mae", "selected", "forecast",
+                          "lower", "upper", "hits", "evaluated"])
         for h in HORIZONS:
             trials = list(evaluate(values, h))
             for i, actual, estimate, baseline in trials:
@@ -50,10 +71,12 @@ def run(data):
             errors = [np.mean([abs(r[1] - r[col]) for r in trials]) for col in (2, 3)]
             estimate = predict(values, h)
             use_ml = errors[0] < errors[1]
+            center = estimate if use_ml else values[-1]
+            limits = range_summary(trials, h, 2 if use_ml else 3, center, len(values)-1)
             summary.writerow([dates[-1], dates[-1] + timedelta(days=h), h, estimate,
                               values[-1], *(round(e, 2) for e in errors),
                               "ridge" if use_ml else "persistence",
-                              estimate if use_ml else values[-1]])
+                              center, *limits])
 
 
 if __name__ == "__main__":
