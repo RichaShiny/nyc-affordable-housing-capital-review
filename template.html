@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC | Housing capital review</title>
+<style>
+body{margin:4% auto;width:92%;max-width:1020px;background:#f6f5ef;color:#173d39;font:16px/1.5 system-ui}
+header{border-top:5px solid;padding-top:14px;letter-spacing:2px;font:bold 12px monospace}
+h1{font:normal clamp(34px,6vw,58px)/1 Georgia;margin:25px 0 12px;letter-spacing:-1px}
+form,section{display:flex;flex-wrap:wrap;gap:17px;margin:25px 0}
+select{display:block;padding:9px;background:white;color:inherit;border:1px solid #9faea9;border-radius:5px;font:16px system-ui}
+label,small,section,nav{font-size:13px}
+section{background:#133e39;color:white;padding:24px;justify-content:space-between;border-radius:9px}
+strong{display:block;color:#cbf3bc;font:32px Georgia}
+summary,nav{display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:center;padding:11px 1%;gap:5px}
+summary{cursor:pointer;border-top:1px solid #cbd5cb;font-variant-numeric:tabular-nums}
+summary:hover,details[open]{background:white}
+small{display:block;font-weight:400;padding-left:17px}
+summary b:before{content:'+ ';font-family:monospace}
+details[open] summary b:before{content:'− '}
+em{font:600 13px system-ui;background:#e1e6ec;text-align:center;border-radius:20px;padding:5px}
+.Advance{background:#ceebd5}.Hold{background:#f7deca;color:#853705}
+article{padding:0 3% 16px;line-height:1.8;font-size:14px}
+footer{border-top:1px solid;padding-top:16px;font-size:14px}
+@media(max-width:640px){summary,nav,em{font-size:11px}small{padding:0;font-size:10px}section{padding:12px}strong{font-size:24px}em{padding:3px}}
+</style>
+<header>NYC &nbsp; / &nbsp; HOUSING POLICY LAB &nbsp; • &nbsp; SIMULATED DATA</header>
+<h1>Housing capital review</h1>
+Compare funding priorities across eight fictional proposals. AMI means area median income.
+<form>
+<label>Capital budget<select id="budget"><option value="40">$40 million</option><option selected value="50">$50 million</option><option value="60">$60 million</option></select></label>
+<label>Maximize<select id="goal"><option value="homes">All affordable homes</option><option value="deep">Homes at or below 30% AMI</option></select></label>
+<label>Vacancy rate<select id="vacancy"><option value="5">5% · Base</option><option value="10">10% · Stress</option></select></label>
+</form>
+<main aria-live="polite"><!--RESULTS--></main>
+<template><nav><b>Proposal</b><b>Request</b><b>All / ≤30%</b><b>Coverage</b><b>Decision</b></nav></template>
+<footer>Expand a proposal to see its financials and next steps. Coverage divides annual net operating income by annual debt service. Projects need at least 1.15× coverage, balanced financing, a request within plan and complete documentation. These illustrative screens do not represent NYC approval rules.</footer>
+<script>
+const get=id=>document.getElementById(id);
+for(const section of document.querySelectorAll('section')) section.after(document.querySelector('template').content.cloneNode(true));
+function update(){
+ const key='v'+get('vacancy').value+'-'+get('budget').value+'-'+get('goal').value;
+ for(const div of document.querySelectorAll('main>div')) div.hidden=div.id!==key;
+}
+document.querySelector('form').onchange=update;
+update();
+</script></html>
