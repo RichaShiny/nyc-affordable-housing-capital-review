@@ -1,0 +1,621 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC | Housing capital review</title>
+<style>
+body{margin:4% auto;width:92%;max-width:1020px;background:#f6f5ef;color:#173d39;font:16px/1.5 system-ui}
+header{border-top:5px solid;padding-top:14px;letter-spacing:2px;font:bold 12px monospace}
+h1{font:normal clamp(34px,6vw,58px)/1 Georgia;margin:25px 0 12px;letter-spacing:-1px}
+form,section{display:flex;flex-wrap:wrap;gap:17px;margin:25px 0}
+select{display:block;padding:9px;background:white;color:inherit;border:1px solid #9faea9;border-radius:5px;font:16px system-ui}
+label,small,section,nav{font-size:13px}
+section{background:#133e39;color:white;padding:24px;justify-content:space-between;border-radius:9px}
+strong{display:block;color:#cbf3bc;font:32px Georgia}
+summary,nav{display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:center;padding:11px 1%;gap:5px}
+summary{cursor:pointer;border-top:1px solid #cbd5cb;font-variant-numeric:tabular-nums}
+summary:hover,details[open]{background:white}
+small{display:block;font-weight:400;padding-left:17px}
+summary b:before{content:'+ ';font-family:monospace}
+details[open] summary b:before{content:'− '}
+em{font:600 13px system-ui;background:#e1e6ec;text-align:center;border-radius:20px;padding:5px}
+.Advance{background:#ceebd5}.Hold{background:#f7deca;color:#853705}
+article{padding:0 3% 16px;line-height:1.8;font-size:14px}
+footer{border-top:1px solid;padding-top:16px;font-size:14px}
+@media(max-width:640px){summary,nav,em{font-size:11px}small{padding:0;font-size:10px}section{padding:12px}strong{font-size:24px}em{padding:3px}}
+</style>
+<header>NYC &nbsp; / &nbsp; HOUSING POLICY LAB &nbsp; • &nbsp; SIMULATED DATA</header>
+<h1>Housing capital review</h1>
+Compare funding priorities across eight fictional proposals. AMI means area median income.
+<form>
+<label>Capital budget<select id="budget"><option value="40">$40 million</option><option selected value="50">$50 million</option><option value="60">$60 million</option></select></label>
+<label>Maximize<select id="goal"><option value="homes">All affordable homes</option><option value="deep">Homes at or below 30% AMI</option></select></label>
+<label>Vacancy rate<select id="vacancy"><option value="5">5% · Base</option><option value="10">10% · Stress</option></select></label>
+</form>
+<main aria-live="polite"><div hidden id="v5-40-homes"><section><div><strong>$40M</strong>Recommended</div><div><strong>270</strong>Affordable homes</div><div><strong>39</strong>Homes ≤30% AMI</div><div><strong>$148,148</strong>City cost / home</div><div><strong>$0M</strong>Unallocated</div></section><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v5-40-deep"><section><div><strong>$37M</strong>Recommended</div><div><strong>195</strong>Affordable homes</div><div><strong>117</strong>Homes ≤30% AMI</div><div><strong>$189,744</strong>City cost / home</div><div><strong>$3M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v5-50-homes"><section><div><strong>$50M</strong>Recommended</div><div><strong>312</strong>Affordable homes</div><div><strong>105</strong>Homes ≤30% AMI</div><div><strong>$160,256</strong>City cost / home</div><div><strong>$0M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v5-50-deep"><section><div><strong>$49M</strong>Recommended</div><div><strong>267</strong>Affordable homes</div><div><strong>153</strong>Homes ≤30% AMI</div><div><strong>$183,521</strong>City cost / home</div><div><strong>$1M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v5-60-homes"><section><div><strong>$56M</strong>Recommended</div><div><strong>360</strong>Affordable homes</div><div><strong>93</strong>Homes ≤30% AMI</div><div><strong>$155,556</strong>City cost / home</div><div><strong>$4M</strong>Unallocated</div></section><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v5-60-deep"><section><div><strong>$49M</strong>Recommended</div><div><strong>267</strong>Affordable homes</div><div><strong>153</strong>Homes ≤30% AMI</div><div><strong>$183,521</strong>City cost / home</div><div><strong>$11M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $860,400 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.34×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $779,616 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.26×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $892,920 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.20×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,468,560 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.18×</span><em class="Reserve">Reserve</em></summary>
+        <article><b>Eligible but outside selected portfolio</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $2,128,500 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.20×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $1,003,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.83×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $854,720 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.26×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,383,800 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-40-homes"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$12M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-40-deep"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$12M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-50-homes"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$22M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-50-deep"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$22M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-60-homes"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$32M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div><div hidden id="v10-60-deep"><section><div><strong>$28M</strong>Recommended</div><div><strong>162</strong>Affordable homes</div><div><strong>90</strong>Homes ≤30% AMI</div><div><strong>$172,840</strong>City cost / home</div><div><strong>$32M</strong>Unallocated</div></section><details><summary><b>Linden Yard<small>Brooklyn</small></b>
+        <span>$16M</span><span>90 / 54</span>
+        <span>1.22×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $46M · Equity $20M ·
+        Debt $10M · City request $16M · Plan limit $16M<br>
+        Annual net operating income $784,800 · Annual debt service $644,186
+        · City request per home $177,778</article></details><details><summary><b>Harbor Steps<small>Staten Island</small></b>
+        <span>$12M</span><span>72 / 36</span>
+        <span>1.23×</span><em class="Advance">Advance</em></summary>
+        <article><b>Proceed to detailed review</b><br>Development cost $35M · Equity $14M ·
+        Debt $9M · City request $12M · Plan limit $13M<br>
+        Annual net operating income $713,952 · Annual debt service $579,767
+        · City request per home $166,667</article></details><details><summary><b>Alder Court<small>Bronx</small></b>
+        <span>$18M</span><span>120 / 24</span>
+        <span>1.10×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $60M · Equity $23M ·
+        Debt $19M · City request $18M · Plan limit $19M<br>
+        Annual net operating income $1,348,320 · Annual debt service $1,223,953
+        · City request per home $150,000</article></details><details><summary><b>Orchard Row<small>Queens</small></b>
+        <span>$22M</span><span>150 / 15</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $76M · Equity $26M ·
+        Debt $28M · City request $22M · Plan limit $24M<br>
+        Annual net operating income $1,962,000 · Annual debt service $1,803,721
+        · City request per home $146,667</article></details><details><summary><b>Juniper Place<small>Manhattan</small></b>
+        <span>$21M</span><span>105 / 63</span>
+        <span>1.14×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $62M · Equity $30M ·
+        Debt $11M · City request $21M · Plan limit $22M<br>
+        Annual net operating income $807,240 · Annual debt service $708,605
+        · City request per home $200,000</article></details><details><summary><b>Birch Landing<small>Bronx</small></b>
+        <span>$18M</span><span>100 / 50</span>
+        <span>1.09×</span><em class="Hold">Hold</em></summary>
+        <article><b>Reconcile $1M shortfall · Resolve plan overrun · Obtain site control letter · Revisit debt sizing</b><br>Development cost $51M · Equity $19M ·
+        Debt $13M · City request $18M · Plan limit $17M<br>
+        Annual net operating income $916,000 · Annual debt service $837,442
+        · City request per home $180,000</article></details><details><summary><b>Willow Terrace<small>Queens</small></b>
+        <span>$13M</span><span>80 / 20</span>
+        <span>0.76×</span><em class="Hold">Hold</em></summary>
+        <article><b>Revisit debt sizing</b><br>Development cost $42M · Equity $13M ·
+        Debt $16M · City request $13M · Plan limit $14M<br>
+        Annual net operating income $779,840 · Annual debt service $1,030,698
+        · City request per home $162,500</article></details><details><summary><b>Maple Walk<small>Brooklyn</small></b>
+        <span>$19M</span><span>110 / 33</span>
+        <span>1.16×</span><em class="Hold">Hold</em></summary>
+        <article><b>Obtain equity commitment</b><br>Development cost $57M · Equity $21M ·
+        Debt $17M · City request $19M · Plan limit $19M<br>
+        Annual net operating income $1,271,600 · Annual debt service $1,095,116
+        · City request per home $172,727</article></details></div></main>
+<template><nav><b>Proposal</b><b>Request</b><b>All / ≤30%</b><b>Coverage</b><b>Decision</b></nav></template>
+<footer>Expand a proposal to see its financials and next steps. Coverage divides annual net operating income by annual debt service. Projects need at least 1.15× coverage, balanced financing, a request within plan and complete documentation. These illustrative screens do not represent NYC approval rules.</footer>
+<script>
+const get=id=>document.getElementById(id);
+for(const section of document.querySelectorAll('section')) section.after(document.querySelector('template').content.cloneNode(true));
+function update(){
+ const key='v'+get('vacancy').value+'-'+get('budget').value+'-'+get('goal').value;
+ for(const div of document.querySelectorAll('main>div')) div.hidden=div.id!==key;
+}
+document.querySelector('form').onchange=update;
+update();
+</script></html>
